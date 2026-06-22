@@ -1,0 +1,99 @@
+# Dependencies
+node_modules/
+implementations/*/node_modules/
+
+# Engine build outputs
+dist/
+build/
+_site/
+public/
+.astro/
+.cache/
+implementations/*/_site/
+implementations/*/dist/
+implementations/*/public/
+implementations/*/.astro/
+implementations/*/.cache/
+
+# Jekyll / Ruby
+vendor/
+.bundle/
+implementations/jekyll/vendor/
+implementations/jekyll/.bundle/
+implementations/jekyll/.jekyll-cache/
+implementations/jekyll/.jekyll-metadata/
+*.gem
+
+# Generated fixtures — NOT committed. Regenerated inside Docker (`./scripts/run-docker.sh`)
+# or manually before benchmarking (`node scripts/generate-content.mjs && node scripts/generate-images.mjs`).
+# Keeps repo lean (~10 MB) instead of bloated (~325 MB at 5000-post scale).
+shared/content/posts/*.md
+shared/content/pages/*.md
+shared/images/posts/*.jpg
+shared/images/posts/*.webp
+shared/images/posts/*.png
+shared/data/posts.json
+
+# Synced copies of generated fixtures inside each implementation (hard-linked by sync-shared.mjs).
+# Regenerate with: node scripts/sync-shared.mjs
+implementations/eleventy/src/posts/
+implementations/eleventy/src/pages/
+implementations/eleventy/src/images/
+implementations/eleventy/src/_data/posts.json
+
+implementations/astro/src/content/posts/
+implementations/astro/src/pages-content/
+implementations/astro/src/assets/images/
+implementations/astro/src/data/posts.json
+
+implementations/hugo/content/posts/
+implementations/hugo/content/*.md
+implementations/hugo/assets/images/
+implementations/hugo/data/posts.json
+
+implementations/jekyll/_posts/
+implementations/jekyll/_pages/
+implementations/jekyll/assets/images/
+implementations/jekyll/_data/posts.json
+
+# Hugo image processing cache (generated responsive variants, ~80+ MB)
+implementations/hugo/resources/
+
+# Local-only benchmark results (CI results are committed)
+results/local-*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+
+# IDE — keep .idea since user has it; ignore noisy files inside it
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+
+# Playwright / visual diff artifacts
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Visual diff output (generated during verification, ~120 MB)
+results/visual-diff/
+
+# Hugo build lock (generated on every build)
+.hugo_build.lock
+implementations/*/.hugo_build.lock

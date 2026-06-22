@@ -1,0 +1,47 @@
+# Source control
+.git
+.gitignore
+.github
+
+# Generated fixtures — regenerated inside container each run
+shared/content/posts/*.md
+shared/content/pages/*.md
+shared/images/posts/*.jpg
+shared/images/posts/*.webp
+shared/images/posts/*.png
+shared/data/posts.json
+
+# Build outputs
+implementations/*/_site
+implementations/*/dist
+implementations/*/public
+implementations/*/.astro
+implementations/*/.cache
+implementations/*/.jekyll-cache
+implementations/*/.jekyll-metadata
+implementations/*/resources
+implementations/jekyll/assets/images/generated
+
+# Node deps — installed inside container
+node_modules
+implementations/*/node_modules
+
+# Ruby deps — installed inside container
+implementations/jekyll/vendor
+implementations/jekyll/.bundle
+# Don't ship host's Gemfile.lock into the image — Docker's bundler regenerates
+# its own lockfile against Debian Ruby 3.1.
+implementations/jekyll/Gemfile.lock
+
+# Local results — mounted as volume at runtime
+results
+
+# IDE / OS
+.idea
+.vscode
+.DS_Store
+
+# Misc
+*.log
+/tmp
+docs/
