@@ -1,0 +1,279 @@
+{
+  "scenarios": {
+    "500": {
+      "eleventy": {
+        "metadata": {
+          "engine": "eleventy",
+          "engine_version": "3.1.5",
+          "posts": 500,
+          "runs": 5,
+          "hostname": "DarkPhoenix",
+          "container_hostname": "ed8b1d226876",
+          "platform": "linux-arm64",
+          "cpu": "unknown",
+          "memory_total_gb": 16,
+          "node_version": "v20.20.2",
+          "timestamp": "2026-06-21T23:59:56.072Z",
+          "docker": {
+            "profile": "cf-free",
+            "cpus_limit": "2",
+            "memory_limit": "8g",
+            "host": "DarkPhoenix"
+          }
+        },
+        "results": {
+          "cold_build": {
+            "mean_ms": 58371,
+            "stddev_ms": 481,
+            "min_ms": 57659,
+            "max_ms": 59975,
+            "raw": [
+              59975,
+              58051,
+              58925,
+              58137,
+              57659
+            ],
+            "trimmed_count": 3
+          },
+          "warm_build": {
+            "mean_ms": 2636,
+            "stddev_ms": 44,
+            "min_ms": 2491,
+            "max_ms": 2868,
+            "raw": [
+              2868,
+              2597,
+              2627,
+              2491,
+              2684
+            ],
+            "trimmed_count": 3
+          },
+          "incremental_build": {
+            "mean_ms": 2540,
+            "stddev_ms": 4,
+            "min_ms": 2490,
+            "max_ms": 2562,
+            "raw": [
+              2539,
+              2490,
+              2536,
+              2544,
+              2562
+            ],
+            "trimmed_count": 3
+          },
+          "peak_memory_mb": {
+            "mean_mb": 376.7,
+            "min_mb": 366,
+            "max_mb": 414.1,
+            "raw": [
+              414.1,
+              381.4,
+              366,
+              379.3,
+              369.5
+            ]
+          },
+          "output": {
+            "total_files": 4627,
+            "total_bytes": 86085979,
+            "html_bytes": 7874018,
+            "image_bytes": 78181740,
+            "css_bytes": 30221,
+            "js_bytes": 0,
+            "other_bytes": 0
+          }
+        }
+      },
+      "astro": {
+        "metadata": {
+          "engine": "astro",
+          "engine_version": "5.18.1",
+          "posts": 500,
+          "runs": 5,
+          "hostname": "DarkPhoenix",
+          "container_hostname": "ed8b1d226876",
+          "platform": "linux-arm64",
+          "cpu": "unknown",
+          "memory_total_gb": 16,
+          "node_version": "v20.20.2",
+          "timestamp": "2026-06-22T00:06:17.424Z",
+          "docker": {
+            "profile": "cf-free",
+            "cpus_limit": "2",
+            "memory_limit": "8g",
+            "host": "DarkPhoenix"
+          }
+        },
+        "results": {
+          "cold_build": {
+            "mean_ms": 66320,
+            "stddev_ms": 166,
+            "min_ms": 65408,
+            "max_ms": 67151,
+            "raw": [
+              67151,
+              66466,
+              65408,
+              66140,
+              66353
+            ],
+            "trimmed_count": 3
+          },
+          "warm_build": {
+            "mean_ms": 4876,
+            "stddev_ms": 145,
+            "min_ms": 4579,
+            "max_ms": 5322,
+            "raw": [
+              4787,
+              4798,
+              4579,
+              5043,
+              5322
+            ],
+            "trimmed_count": 3
+          },
+          "incremental_build": {
+            "mean_ms": 4886,
+            "stddev_ms": 249,
+            "min_ms": 4596,
+            "max_ms": 5235,
+            "raw": [
+              5235,
+              4596,
+              4622,
+              5116,
+              4919
+            ],
+            "trimmed_count": 3
+          },
+          "peak_memory_mb": {
+            "mean_mb": 967.7,
+            "min_mb": 946.4,
+            "max_mb": 969.2,
+            "raw": [
+              968.9,
+              966,
+              946.4,
+              968.2,
+              969.2
+            ]
+          },
+          "output": {
+            "total_files": 4627,
+            "total_bytes": 87697183,
+            "html_bytes": 9493481,
+            "image_bytes": 78181740,
+            "css_bytes": 21962,
+            "js_bytes": 0,
+            "other_bytes": 0
+          }
+        }
+      },
+      "hugo": {
+        "metadata": {
+          "engine": "hugo",
+          "engine_version": "0.139.0-dacef0df92a9a20072b4eaa42003e1a63ace8f41+extended",
+          "posts": 500,
+          "runs": 5,
+          "hostname": "DarkPhoenix",
+          "container_hostname": "ed8b1d226876",
+          "platform": "linux-arm64",
+          "cpu": "unknown",
+          "memory_total_gb": 16,
+          "node_version": "v20.20.2",
+          "timestamp": "2026-06-22T00:15:28.433Z",
+          "docker": {
+            "profile": "cf-free",
+            "cpus_limit": "2",
+            "memory_limit": "8g",
+            "host": "DarkPhoenix"
+          }
+        },
+        "results": {
+          "cold_build": {
+            "mean_ms": 106139,
+            "stddev_ms": 174,
+            "min_ms": 104495,
+            "max_ms": 106466,
+            "raw": [
+              106230,
+              105939,
+              106466,
+              106249,
+              104495
+            ],
+            "trimmed_count": 3
+          },
+          "warm_build": {
+            "mean_ms": 2092,
+            "stddev_ms": 22,
+            "min_ms": 2028,
+            "max_ms": 2142,
+            "raw": [
+              2068,
+              2142,
+              2096,
+              2111,
+              2028
+            ],
+            "trimmed_count": 3
+          },
+          "incremental_build": {
+            "mean_ms": 2066,
+            "stddev_ms": 25,
+            "min_ms": 1974,
+            "max_ms": 2154,
+            "raw": [
+              2090,
+              2154,
+              2067,
+              2040,
+              1974
+            ],
+            "trimmed_count": 3
+          },
+          "peak_memory_mb": {
+            "mean_mb": 311.4,
+            "min_mb": 306.8,
+            "max_mb": 334,
+            "raw": [
+              306.8,
+              334,
+              313.1,
+              310.5,
+              310.6
+            ]
+          },
+          "output": {
+            "total_files": 4649,
+            "total_bytes": 89647406,
+            "html_bytes": 8891285,
+            "image_bytes": 80725835,
+            "css_bytes": 30286,
+            "js_bytes": 0,
+            "other_bytes": 0
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "timestamp": "2026-06-22T00:15:28.442Z",
+    "hostname": "ed8b1d226876",
+    "platform": "linux-arm64",
+    "scenarios": [
+      500
+    ],
+    "engines": [
+      "eleventy",
+      "astro",
+      "hugo"
+    ],
+    "runs": 5,
+    "orchestrator_duration_sec": 1275
+  }
+}

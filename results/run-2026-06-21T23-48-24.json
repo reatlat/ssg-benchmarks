@@ -1,0 +1,264 @@
+{
+  "scenarios": {
+    "500": {
+      "eleventy": {
+        "metadata": {
+          "engine": "eleventy",
+          "engine_version": "3.1.5",
+          "posts": 500,
+          "runs": 5,
+          "hostname": "DarkPhoenix",
+          "container_hostname": null,
+          "platform": "darwin-arm64",
+          "cpu": "Apple M3 Max",
+          "memory_total_gb": 64,
+          "node_version": "v22.22.3",
+          "timestamp": "2026-06-21T23:42:25.750Z",
+          "docker": null
+        },
+        "results": {
+          "cold_build": {
+            "mean_ms": 33932,
+            "stddev_ms": 219,
+            "min_ms": 33513,
+            "max_ms": 34306,
+            "raw": [
+              34094,
+              33513,
+              34018,
+              34306,
+              33683
+            ],
+            "trimmed_count": 3
+          },
+          "warm_build": {
+            "mean_ms": 2440,
+            "stddev_ms": 34,
+            "min_ms": 2193,
+            "max_ms": 2620,
+            "raw": [
+              2193,
+              2407,
+              2620,
+              2475,
+              2437
+            ],
+            "trimmed_count": 3
+          },
+          "incremental_build": {
+            "mean_ms": 2269,
+            "stddev_ms": 134,
+            "min_ms": 2166,
+            "max_ms": 2461,
+            "raw": [
+              2166,
+              2461,
+              2422,
+              2209,
+              2175
+            ],
+            "trimmed_count": 3
+          },
+          "peak_memory_mb": {
+            "mean_mb": 318.6,
+            "min_mb": 306.5,
+            "max_mb": 329.7,
+            "raw": [
+              315.5,
+              315.8,
+              329.7,
+              306.5,
+              324.5
+            ]
+          },
+          "output": {
+            "total_files": 4627,
+            "total_bytes": 84317977,
+            "html_bytes": 7874018,
+            "image_bytes": 76413738,
+            "css_bytes": 30221,
+            "js_bytes": 0,
+            "other_bytes": 0
+          }
+        }
+      },
+      "astro": {
+        "metadata": {
+          "engine": "astro",
+          "engine_version": "5.18.1",
+          "posts": 500,
+          "runs": 5,
+          "hostname": "DarkPhoenix",
+          "container_hostname": null,
+          "platform": "darwin-arm64",
+          "cpu": "Apple M3 Max",
+          "memory_total_gb": 64,
+          "node_version": "v22.22.3",
+          "timestamp": "2026-06-21T23:45:27.149Z",
+          "docker": null
+        },
+        "results": {
+          "cold_build": {
+            "mean_ms": 27058,
+            "stddev_ms": 488,
+            "min_ms": 26676,
+            "max_ms": 28515,
+            "raw": [
+              27613,
+              26865,
+              26676,
+              28515,
+              26696
+            ],
+            "trimmed_count": 3
+          },
+          "warm_build": {
+            "mean_ms": 4400,
+            "stddev_ms": 184,
+            "min_ms": 4238,
+            "max_ms": 5303,
+            "raw": [
+              4353,
+              4238,
+              4603,
+              4244,
+              5303
+            ],
+            "trimmed_count": 3
+          },
+          "incremental_build": {
+            "mean_ms": 3991,
+            "stddev_ms": 37,
+            "min_ms": 3926,
+            "max_ms": 4351,
+            "raw": [
+              4009,
+              3926,
+              3949,
+              4351,
+              4015
+            ],
+            "trimmed_count": 3
+          },
+          "peak_memory_mb": {
+            "mean_mb": 940.2,
+            "min_mb": 927.8,
+            "max_mb": 956.4,
+            "raw": [
+              948,
+              956.4,
+              941.9,
+              927.8,
+              930.7
+            ]
+          },
+          "output": {
+            "total_files": 4627,
+            "total_bytes": 85928675,
+            "html_bytes": 9492975,
+            "image_bytes": 76413738,
+            "css_bytes": 21962,
+            "js_bytes": 0,
+            "other_bytes": 0
+          }
+        }
+      },
+      "hugo": {
+        "metadata": {
+          "engine": "hugo",
+          "engine_version": "0.163.2+extended+withdeploy",
+          "posts": 500,
+          "runs": 5,
+          "hostname": "DarkPhoenix",
+          "container_hostname": null,
+          "platform": "darwin-arm64",
+          "cpu": "Apple M3 Max",
+          "memory_total_gb": 64,
+          "node_version": "v22.22.3",
+          "timestamp": "2026-06-21T23:48:24.582Z",
+          "docker": null
+        },
+        "results": {
+          "cold_build": {
+            "mean_ms": 30943,
+            "stddev_ms": 793,
+            "min_ms": 30007,
+            "max_ms": 34558,
+            "raw": [
+              34558,
+              30252,
+              31809,
+              30768,
+              30007
+            ],
+            "trimmed_count": 3
+          },
+          "warm_build": {
+            "mean_ms": 1907,
+            "stddev_ms": 25,
+            "min_ms": 1877,
+            "max_ms": 1944,
+            "raw": [
+              1877,
+              1879,
+              1928,
+              1915,
+              1944
+            ],
+            "trimmed_count": 3
+          },
+          "incremental_build": {
+            "mean_ms": 1719,
+            "stddev_ms": 7,
+            "min_ms": 1697,
+            "max_ms": 1734,
+            "raw": [
+              1717,
+              1713,
+              1734,
+              1726,
+              1697
+            ],
+            "trimmed_count": 3
+          },
+          "peak_memory_mb": {
+            "mean_mb": 1044.1,
+            "min_mb": 982.3,
+            "max_mb": 1068.9,
+            "raw": [
+              982.3,
+              1068.9,
+              1037,
+              1068,
+              1027.4
+            ]
+          },
+          "output": {
+            "total_files": 4649,
+            "total_bytes": 88463719,
+            "html_bytes": 8830416,
+            "image_bytes": 79603017,
+            "css_bytes": 30286,
+            "js_bytes": 0,
+            "other_bytes": 0
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "timestamp": "2026-06-21T23:48:24.589Z",
+    "hostname": "DarkPhoenix",
+    "platform": "darwin-arm64",
+    "scenarios": [
+      500
+    ],
+    "engines": [
+      "eleventy",
+      "astro",
+      "hugo"
+    ],
+    "runs": 5,
+    "orchestrator_duration_sec": 561
+  }
+}

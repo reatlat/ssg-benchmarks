@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ssg-benchmarks dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #fff;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
+    header { border-bottom: 1px solid #e2e8f0; margin-bottom: 2rem; padding-bottom: 1rem; }
+    h1 { margin: 0 0 .25rem; font-size: 2rem; }
+    h2 { font-size: 1.25rem; margin-top: 2rem; margin-bottom: 1rem; }
+    p { color: #475569; margin: .25rem 0; }
+    .panel {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      background: #fff;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1rem; }
+    .filters label { font-size: .875rem; color: #475569; }
+    select, button {
+      padding: .375rem .75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      background: #fff;
+      font-size: .875rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+    th, td { padding: .5rem .75rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; font-weight: 600; }
+    .chart-wrapper { position: relative; height: 360px; }
+    .empty {
+      padding: 3rem 1rem;
+      text-align: center;
+      color: #64748b;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    code { background: #f1f5f9; padding: 1px 5px; border-radius: 3px; font-size: .85em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ssg-benchmarks</h1>
+      <p>Cross-architecture, reproducible benchmark of Eleventy, Astro, Hugo, and Jekyll.</p>
+      <p>
+        <a href="https://github.com/reatlat/ssg-benchmarks">GitHub</a> ·
+        <a href="https://github.com/reatlat/ssg-benchmarks/blob/main/docs/visual-spec.md">visual spec</a>
+      </p>
+    </header>
+
+    <div class="filters panel">
+      <label>scenario:
+        <select id="scenarioSelect"><option value="">all</option></select>
+      </label>
+      <label>platform:
+        <select id="platformSelect"><option value="">all</option></select>
+      </label>
+      <label>metric:
+        <select id="metricSelect">
+          <option value="cold_build">cold build</option>
+          <option value="warm_build">warm build</option>
+          <option value="incremental_build">incremental build</option>
+          <option value="peak_memory_mb">peak RSS (MB)</option>
+          <option value="output_total">output size (MB)</option>
+        </select>
+      </label>
+      <button id="refreshBtn">refresh</button>
+    </div>
+
+    <div class="panel">
+      <h2>Build time / memory by engine</h2>
+      <div class="chart-wrapper"><canvas id="mainChart"></canvas></div>
+    </div>
+
+    <div class="panel">
+      <h2>Latest runs (table)</h2>
+      <div id="tableHost"></div>
+    </div>
+
+    <p style="font-size: .75rem; color: #94a3b8; margin-top: 2rem;">
+      Reads <code>results/run-*.json</code> (combined orchestrator runs) and
+      <code>results/ci-*.json</code> (CI matrix runs) from this repo.
+      No backend — all aggregation happens in the browser. Source: scripts/run-all.mjs.
+    </p>
+  </div>
+
+  <script type="module">
+    // Try to load run-list.json if present (an index of available runs).
+    // Falls back to discovering common filenames.
+
+    const ENGINES = ['eleventy', 'astro', 'hugo', 'jekyll'];
+    const ENGINE_COLORS = {
+      eleventy: '#0ea5e9',
+      astro:    '#a855f7',
+      hugo:     '#f59e0b',
+      jekyll:   '#dc2626',
+    };
+
+    async function discoverRuns() {
+      // Try local first (when serving the repo root statically), then deploy
+      // path (when GitHub Pages serves docs/* at root and a build step copies
+      // results/index.json to docs/results/).
+      const candidates = ['../results/index.json', './results/index.json'];
+      for (const path of candidates) {
+        try {
+          const r = await fetch(path);
+          if (r.ok) return await r.json();
+        } catch {}
+      }
+      return { runs: [], ci: [] };
+    }
+
+    function flattenRuns(runs) {
+      // Each `run-*.json` has scenarios.{N}.{engine}.{metadata,results}
+      // Each `ci-*.json` has runs[] with same shape per matrix job.
+      const flat = [];
+      for (const run of runs) {
+        if (run.scenarios) {
+          // Local orchestrator format
+          for (const [n, byEngine] of Object.entries(run.scenarios)) {
+            for (const [eng, data] of Object.entries(byEngine)) {
+              flat.push({
+                source: 'local',
+                scenario: parseInt(n, 10),
+                engine: eng,
+                platform: data.metadata.platform,
+                hostname: data.metadata.hostname,
+                timestamp: data.metadata.timestamp,
+                results: data.results,
+              });
+            }
+          }
+        } else if (run.runs) {
+          // CI aggregate format
+          for (const r of run.runs) {
+            flat.push({
+              source: 'ci',
+              scenario: r.metadata.posts,
+              engine: r.metadata.engine,
+              platform: r.metadata.platform,
+              hostname: r.metadata.hostname,
+              timestamp: r.metadata.timestamp,
+              results: r.results,
+            });
+          }
+        }
+      }
+      return flat;
+    }
+
+    function metricValue(metric, results) {
+      if (metric === 'peak_memory_mb') return results.peak_memory_mb?.mean_mb ?? 0;
+      if (metric === 'output_total')   return (results.output?.total_bytes ?? 0) / 1024 / 1024;
+      return (results[metric]?.mean_ms ?? 0) / 1000;
+    }
+
+    function metricUnit(metric) {
+      if (metric === 'peak_memory_mb') return 'MB';
+      if (metric === 'output_total') return 'MB';
+      return 'seconds';
+    }
+
+    function populateFilter(selectEl, values) {
+      const current = new Set(values);
+      const existing = new Set([...selectEl.options].map((o) => o.value));
+      for (const v of current) {
+        if (!existing.has(String(v))) {
+          const opt = document.createElement('option');
+          opt.value = String(v);
+          opt.textContent = String(v);
+          selectEl.appendChild(opt);
+        }
+      }
+    }
+
+    let chart;
+
+    function renderChart(flat, scenarioFilter, platformFilter, metric) {
+      const filtered = flat.filter((r) => {
+        if (scenarioFilter && r.scenario !== parseInt(scenarioFilter, 10)) return false;
+        if (platformFilter && r.platform !== platformFilter) return false;
+        return true;
+      });
+
+      // Group by engine, with one bar per (platform, scenario) combo
+      const labels = [...new Set(filtered.map((r) => `${r.platform} • ${r.scenario}p`))].sort();
+      const datasets = ENGINES.map((eng) => ({
+        label: eng,
+        backgroundColor: ENGINE_COLORS[eng],
+        data: labels.map((label) => {
+          const [plat, scen] = label.split(' • ');
+          const scenN = parseInt(scen, 10);
+          const match = filtered.find((r) => r.engine === eng && r.platform === plat && r.scenario === scenN);
+          return match ? metricValue(metric, match.results) : null;
+        }),
+      }));
+
+      const ctx = document.getElementById('mainChart').getContext('2d');
+      if (chart) chart.destroy();
+      chart = new Chart(ctx, {
+        type: 'bar',
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { title: { display: true, text: metricUnit(metric) }, beginAtZero: true },
+            x: { ticks: { autoSkip: false } },
+          },
+          plugins: {
+            tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y?.toFixed(2)} ${metricUnit(metric)}` } },
+          },
+        },
+      });
+    }
+
+    function renderTable(flat) {
+      const host = document.getElementById('tableHost');
+      if (flat.length === 0) {
+        host.innerHTML = '<div class="empty">No runs yet. Add a run-*.json or ci-*.json index to results/index.json to populate.</div>';
+        return;
+      }
+      const rows = [...flat].sort((a, b) => b.timestamp.localeCompare(a.timestamp)).slice(0, 30);
+      let html = `<table><thead><tr>
+        <th>timestamp</th><th>platform</th><th>engine</th><th>posts</th>
+        <th>cold (s)</th><th>warm (s)</th><th>incr (s)</th><th>RSS (MB)</th><th>output (MB)</th>
+        </tr></thead><tbody>`;
+      for (const r of rows) {
+        html += `<tr>
+          <td>${r.timestamp.slice(0, 19).replace('T', ' ')}</td>
+          <td>${r.platform}</td>
+          <td>${r.engine}</td>
+          <td>${r.scenario}</td>
+          <td>${(r.results.cold_build?.mean_ms / 1000).toFixed(2)}</td>
+          <td>${(r.results.warm_build?.mean_ms / 1000).toFixed(2)}</td>
+          <td>${(r.results.incremental_build?.mean_ms / 1000).toFixed(2)}</td>
+          <td>${r.results.peak_memory_mb?.mean_mb?.toFixed(0) ?? '—'}</td>
+          <td>${(r.results.output?.total_bytes / 1024 / 1024).toFixed(1)}</td>
+        </tr>`;
+      }
+      html += '</tbody></table>';
+      host.innerHTML = html;
+    }
+
+    let cachedFlat = [];
+
+    async function loadAndRender() {
+      const { runs = [], ci = [] } = await discoverRuns();
+      cachedFlat = flattenRuns([...runs, ...ci]);
+
+      populateFilter(document.getElementById('scenarioSelect'),
+        [...new Set(cachedFlat.map((r) => r.scenario))].sort((a, b) => a - b));
+      populateFilter(document.getElementById('platformSelect'),
+        [...new Set(cachedFlat.map((r) => r.platform))].sort());
+
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const scen = document.getElementById('scenarioSelect').value;
+      const plat = document.getElementById('platformSelect').value;
+      const metric = document.getElementById('metricSelect').value;
+      renderChart(cachedFlat, scen, plat, metric);
+      renderTable(cachedFlat);
+    }
+
+    document.getElementById('scenarioSelect').addEventListener('change', applyFilters);
+    document.getElementById('platformSelect').addEventListener('change', applyFilters);
+    document.getElementById('metricSelect').addEventListener('change', applyFilters);
+    document.getElementById('refreshBtn').addEventListener('click', loadAndRender);
+
+    loadAndRender();
+  </script>
+</body>
+</html>
