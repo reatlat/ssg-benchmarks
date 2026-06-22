@@ -1,0 +1,31 @@
+{{- /*
+  Render hook for markdown body images.
+  Intercepts ![alt](posts/NNNN.jpg) and emits a responsive <picture> with
+  webp + jpeg srcsets at widths 400, 800, 1200, 1600.
+*/ -}}
+{{- $dest := .Destination -}}
+{{- $alt := .PlainText -}}
+{{- $title := .Title -}}
+{{- $assetPath := printf "images/%s" $dest -}}
+{{- $img := resources.GetMatch $assetPath -}}
+{{- if $img -}}
+  {{- $widths := slice 400 800 1200 1600 -}}
+  {{- $jpegs := slice -}}
+  {{- $webps := slice -}}
+  {{- range $widths -}}
+    {{- $w := . -}}
+    {{- if le $w $img.Width -}}
+      {{- $resized := $img.Resize (printf "%dx" $w) -}}
+      {{- $webp := $resized.Resize (printf "%dx webp" $w) -}}
+      {{- $jpegs = $jpegs | append (printf "%s %dw" $resized.RelPermalink $w) -}}
+      {{- $webps = $webps | append (printf "%s %dw" $webp.RelPermalink $w) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $fallback := $img.Resize "800x" -}}
+  <picture>
+    <source type="image/webp" srcset="{{ delimit $webps ", " }}" sizes="(min-width: 768px) 768px, 100vw">
+    <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $jpegs ", " }}" sizes="(min-width: 768px) 768px, 100vw" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }} loading="lazy" class="w-full h-full object-cover">
+  </picture>
+{{- else -}}
+  <img src="{{ $dest | safeURL }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }} loading="lazy" class="w-full h-full object-cover">
+{{- end -}}

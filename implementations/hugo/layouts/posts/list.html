@@ -1,0 +1,25 @@
+{{ define "main" }}
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    <h1 class="text-3xl font-bold mb-8">All Posts</h1>
+    {{- $posts := where .Site.RegularPages "Section" "posts" }}
+    {{- $paginator := .Paginate $posts.ByDate.Reverse }}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {{- range $paginator.Pages }}
+        {{ partial "card.html" . }}
+      {{- end }}
+    </div>
+    <nav class="mt-8 flex items-center justify-between">
+      {{- if $paginator.HasPrev }}
+        <a href="{{ $paginator.Prev.URL }}" class="px-4 py-2 border border-slate-300 rounded">← Previous</a>
+      {{- else }}
+        <span></span>
+      {{- end }}
+      <span class="text-sm text-slate-600">Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+      {{- if $paginator.HasNext }}
+        <a href="{{ $paginator.Next.URL }}" class="px-4 py-2 border border-slate-300 rounded">Next →</a>
+      {{- else }}
+        <span></span>
+      {{- end }}
+    </nav>
+  </div>
+{{ end }}

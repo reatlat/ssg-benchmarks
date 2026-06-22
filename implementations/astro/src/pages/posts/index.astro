@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import ListingLayout from '../../layouts/ListingLayout.astro';
+
+const PAGE_SIZE = 20;
+const allPosts = (await getCollection('posts')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const total = Math.max(1, Math.ceil(allPosts.length / PAGE_SIZE));
+const posts = allPosts.slice(0, PAGE_SIZE);
+const nextUrl = total > 1 ? '/posts/page/2/' : null;
+---
+<ListingLayout
+  title="All Posts"
+  pageTitle="All Posts"
+  posts={posts}
+  current={1}
+  total={total}
+  prevUrl={null}
+  nextUrl={nextUrl}
+/>

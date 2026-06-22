@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title }} | SSG Bench</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-white text-slate-900 antialiased font-sans">
+  <header class="border-b border-slate-200">
+    <div class="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight">SSG Bench</a>
+      <nav class="flex gap-6 text-sm">
+        <a href="/" class="hover:text-slate-600">Home</a>
+        <a href="/posts/" class="hover:text-slate-600">Posts</a>
+        <a href="/tags/" class="hover:text-slate-600">Tags</a>
+        <a href="/about/" class="hover:text-slate-600">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {{ content | safe }}
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200">
+    <div class="mx-auto max-w-6xl px-4 py-6 text-sm text-slate-600">
+      <p>&copy; 2026 SSG Bench. Reproducible cross-architecture SSG benchmark.</p>
+    </div>
+  </footer>
+</body>
+</html>

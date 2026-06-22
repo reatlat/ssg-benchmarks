@@ -1,0 +1,44 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+import { getPostImage } from '../lib/images';
+import { longDate, isoDate } from '../lib/format-date';
+
+export interface Props {
+  post: {
+    data: {
+      title: string;
+      date: Date;
+      slug: string;
+      excerpt: string;
+      image: string;
+      category: string;
+    };
+  };
+}
+
+const { post } = Astro.props;
+const href = `/posts/${post.data.slug}/`;
+const img = getPostImage(post.data.image);
+---
+<article class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition">
+  <a href={href}>
+    <div class="aspect-[3/2] overflow-hidden bg-slate-100">
+      <ResponsiveImage
+        src={img}
+        alt={post.data.title}
+        sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+        class="w-full h-full object-cover"
+      />
+    </div>
+  </a>
+  <div class="p-4">
+    <h2 class="font-semibold text-lg mb-2 line-clamp-2">
+      <a href={href} class="hover:text-blue-600">{post.data.title}</a>
+    </h2>
+    <p class="text-sm text-slate-600 line-clamp-3 mb-3">{post.data.excerpt}</p>
+    <div class="flex items-center justify-between text-xs text-slate-500">
+      <time datetime={isoDate(post.data.date)}>{longDate(post.data.date)}</time>
+      <span>{post.data.category}</span>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,45 @@
+source: assets/images
+output: assets/images/generated
+suppress_warnings: true
+relative_url: true
+markup: picture
+markdown_img_tag: default
+
+media_queries:
+  small: "max-width: 639px"
+  medium: "min-width: 640px) and (max-width: 1023px"
+  large: "min-width: 1024px"
+
+presets:
+  default:
+    formats: [webp, original]
+    widths: [400, 800, 1200, 1600]
+    fallback_width: 800
+    fallback_format: original
+    sizes:
+      small: "100vw"
+      medium: "50vw"
+      large: "380px"
+    attributes:
+      img: 'class="w-full h-full object-cover" loading="lazy"'
+  hero:
+    formats: [webp, original]
+    widths: [400, 800, 1200, 1600]
+    fallback_width: 1200
+    fallback_format: original
+    sizes:
+      small: "100vw"
+      medium: "768px"
+    attributes:
+      img: 'class="w-full h-full object-cover"'
+  card:
+    formats: [webp, original]
+    widths: [400, 800, 1200, 1600]
+    fallback_width: 800
+    fallback_format: original
+    sizes:
+      small: "100vw"
+      medium: "50vw"
+      large: "380px"
+    attributes:
+      img: 'class="w-full h-full object-cover" loading="lazy"'

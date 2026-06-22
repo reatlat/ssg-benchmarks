@@ -1,0 +1,35 @@
+{{- /*
+  Responsive image partial.
+  Params:
+    path  : image path relative to assets/images (e.g. "posts/0042.jpg")
+    alt   : alt text
+    sizes : <img sizes> attribute value
+    class : extra classes on the <img>
+    wrapperClass : optional classes on the <picture> wrapper (defaults to "")
+*/ -}}
+{{- $path := printf "images/%s" .path -}}
+{{- $img := resources.GetMatch $path -}}
+{{- $alt := .alt | default "" -}}
+{{- $sizes := .sizes | default "100vw" -}}
+{{- $class := .class | default "w-full h-full object-cover" -}}
+{{- if $img -}}
+  {{- $widths := slice 400 800 1200 1600 -}}
+  {{- $jpegs := slice -}}
+  {{- $webps := slice -}}
+  {{- range $widths -}}
+    {{- $w := . -}}
+    {{- if le $w $img.Width -}}
+      {{- $resized := $img.Resize (printf "%dx" $w) -}}
+      {{- $webp := $resized.Resize (printf "%dx webp" $w) -}}
+      {{- $jpegs = $jpegs | append (printf "%s %dw" $resized.RelPermalink $w) -}}
+      {{- $webps = $webps | append (printf "%s %dw" $webp.RelPermalink $w) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $fallback := $img.Resize "800x" -}}
+  <picture>
+    <source type="image/webp" srcset="{{ delimit $webps ", " }}" sizes="{{ $sizes }}">
+    <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $jpegs ", " }}" sizes="{{ $sizes }}" alt="{{ $alt }}" loading="lazy" class="{{ $class }}">
+  </picture>
+{{- else -}}
+  <img src="/images/{{ .path }}" alt="{{ $alt }}" loading="lazy" class="{{ $class }}">
+{{- end -}}

@@ -1,0 +1,57 @@
+---
+// Generates <picture> with webp + jpg variants at 4 widths each (8 total).
+// Uses Astro's getImage() to drive the same image pipeline as <Image />.
+import { getImage } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sizes: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  decoding?: 'async' | 'sync' | 'auto';
+}
+
+const {
+  src,
+  alt,
+  sizes,
+  class: className = '',
+  loading = 'lazy',
+  decoding = 'async',
+} = Astro.props;
+
+const widths = [400, 800, 1200, 1600];
+
+const webpVariants = await Promise.all(
+  widths.map((w) => getImage({ src, width: w, format: 'webp' })),
+);
+
+const jpegVariants = await Promise.all(
+  widths.map((w) => getImage({ src, width: w, format: 'jpeg' })),
+);
+
+const webpSrcset = webpVariants
+  .map((v, i) => `${v.src} ${widths[i]}w`)
+  .join(', ');
+const jpegSrcset = jpegVariants
+  .map((v, i) => `${v.src} ${widths[i]}w`)
+  .join(', ');
+
+const fallback = jpegVariants[jpegVariants.length - 1];
+---
+<picture>
+  <source type="image/webp" srcset={webpSrcset} sizes={sizes} />
+  <source type="image/jpeg" srcset={jpegSrcset} sizes={sizes} />
+  <img
+    src={fallback.src}
+    srcset={jpegSrcset}
+    sizes={sizes}
+    alt={alt}
+    width={fallback.attributes.width}
+    height={fallback.attributes.height}
+    loading={loading}
+    decoding={decoding}
+    class={className}
+  />
+</picture>

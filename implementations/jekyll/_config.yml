@@ -1,0 +1,129 @@
+title: "SSG Bench"
+description: "Reproducible cross-architecture SSG benchmark — Jekyll implementation."
+url: ""
+baseurl: ""
+lang: en
+
+# Jekyll 4.3+ settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+# Output paths and permalinks
+permalink: '/posts/:slug/'
+
+# Plugins
+plugins:
+  - jekyll-paginate-v2
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll_picture_tag
+  - jekyll-postcss-v2
+
+# Collections
+collections:
+  pages:
+    output: true
+    permalink: '/:slug/'
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+# jekyll-paginate-v2 — pagination for index.html and posts.html
+pagination:
+  enabled: true
+  per_page: 20
+  permalink: '/page/:num/'
+  title: ':title'
+  limit: 0
+  sort_field: 'date'
+  sort_reverse: true
+  trail:
+    before: 2
+    after: 2
+
+# jekyll-paginate-v2 — autopages for tags
+autopages:
+  enabled: true
+  categories:
+    enabled: false
+  collections:
+    enabled: false
+  tags:
+    enabled: true
+    layouts:
+      - 'archive.html'
+    title: 'Posts tagged #:tag'
+    permalink: '/tags/:tag/'
+
+# jekyll_picture_tag config — responsive images (8 variants per source: webp + jpg at 4 widths)
+picture:
+  source: "assets/images"
+  output: "assets/images/generated"
+  suppress_warnings: true
+  relative_url: true
+  markup: picture
+  markdown_img_tag: default
+
+  markup_presets:
+    default:
+      formats: [webp, original]
+      widths: [400, 800, 1200, 1600]
+      fallback_width: 800
+      fallback_format: original
+      sizes:
+        small: "100vw"
+        medium: "50vw"
+        large: "380px"
+      attributes:
+        img: 'class="w-full h-full object-cover" loading="lazy"'
+    hero:
+      formats: [webp, original]
+      widths: [400, 800, 1200, 1600]
+      fallback_width: 1200
+      fallback_format: original
+      sizes:
+        small: "100vw"
+        medium: "768px"
+      attributes:
+        img: 'class="w-full h-full object-cover"'
+    card:
+      formats: [webp, original]
+      widths: [400, 800, 1200, 1600]
+      fallback_width: 800
+      fallback_format: original
+      sizes:
+        small: "100vw"
+        medium: "50vw"
+        large: "380px"
+      attributes:
+        img: 'class="w-full h-full object-cover" loading="lazy"'
+
+# PostCSS config used by jekyll-postcss-v2
+postcss:
+  cache: false
+
+# Build settings
+include:
+  - assets
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - package.json
+  - package-lock.json
+  - postcss.config.js
+  - tailwind.config.js
+  - README.md

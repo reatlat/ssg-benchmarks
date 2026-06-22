@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<div class="mx-auto max-w-6xl px-4 py-8">
+  <h1 class="text-3xl font-bold mb-2">Latest Posts</h1>
+  <p class="text-slate-600 mb-8">Shared content rendered by Jekyll.</p>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for post in site.posts limit: 20 %}
+      {% include card.html post=post %}
+    {% endfor %}
+  </div>
+</div>

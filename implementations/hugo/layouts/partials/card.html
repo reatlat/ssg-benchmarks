@@ -1,0 +1,28 @@
+{{- /*
+  Card partial. Receives a Page as the context.
+*/ -}}
+{{- $post := . -}}
+<article class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition">
+  <a href="{{ $post.RelPermalink }}">
+    <div class="aspect-[3/2] overflow-hidden bg-slate-100">
+      {{- with $post.Params.image -}}
+        {{ partial "responsive-image.html" (dict
+          "path" .
+          "alt" $post.Title
+          "sizes" "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+          "class" "w-full h-full object-cover"
+        ) }}
+      {{- end -}}
+    </div>
+  </a>
+  <div class="p-4">
+    <h2 class="font-semibold text-lg mb-2 line-clamp-2">
+      <a href="{{ $post.RelPermalink }}" class="hover:text-blue-600">{{ $post.Title }}</a>
+    </h2>
+    <p class="text-sm text-slate-600 line-clamp-3 mb-3">{{ $post.Params.excerpt }}</p>
+    <div class="flex items-center justify-between text-xs text-slate-500">
+      <time datetime="{{ $post.Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ $post.Date.Format "January 2, 2006" }}</time>
+      <span>{{ $post.Params.category }}</span>
+    </div>
+  </div>
+</article>

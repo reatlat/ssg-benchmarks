@@ -1,0 +1,29 @@
+{{ define "main" }}
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    <h1 class="text-3xl font-bold mb-8">{{ .Title }}</h1>
+    {{- with .Content }}
+    <div class="prose prose-slate max-w-none mb-8">{{ . }}</div>
+    {{- end }}
+    {{- $paginator := .Paginate .Pages }}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {{- range $paginator.Pages }}
+        {{ partial "card.html" . }}
+      {{- end }}
+    </div>
+    {{- if gt $paginator.TotalPages 1 }}
+    <nav class="mt-8 flex items-center justify-between">
+      {{- if $paginator.HasPrev }}
+        <a href="{{ $paginator.Prev.URL }}" class="px-4 py-2 border border-slate-300 rounded">← Previous</a>
+      {{- else }}
+        <span></span>
+      {{- end }}
+      <span class="text-sm text-slate-600">Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+      {{- if $paginator.HasNext }}
+        <a href="{{ $paginator.Next.URL }}" class="px-4 py-2 border border-slate-300 rounded">Next →</a>
+      {{- else }}
+        <span></span>
+      {{- end }}
+    </nav>
+    {{- end }}
+  </div>
+{{ end }}

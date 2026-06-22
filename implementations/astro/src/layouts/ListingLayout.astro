@@ -1,0 +1,27 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Card from '../components/Card.astro';
+import Pagination from '../components/Pagination.astro';
+import type { CollectionEntry } from 'astro:content';
+
+export interface Props {
+  title: string;
+  pageTitle: string;
+  posts: CollectionEntry<'posts'>[];
+  current: number;
+  total: number;
+  prevUrl?: string | null;
+  nextUrl?: string | null;
+}
+
+const { title, pageTitle, posts, current, total, prevUrl, nextUrl } = Astro.props;
+---
+<BaseLayout title={title}>
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    <h1 class="text-3xl font-bold mb-8">{pageTitle}</h1>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {posts.map((post) => <Card post={post} />)}
+    </div>
+    <Pagination current={current} total={total} prevUrl={prevUrl} nextUrl={nextUrl} />
+  </div>
+</BaseLayout>

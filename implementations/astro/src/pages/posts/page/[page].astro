@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import ListingLayout from '../../../layouts/ListingLayout.astro';
+
+export async function getStaticPaths() {
+  const PAGE_SIZE = 20;
+  const all = (await getCollection('posts')).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime()
+  );
+  const total = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
+  const paths = [];
+  for (let i = 2; i <= total; i++) {
+    const start = (i - 1) * PAGE_SIZE;
+    const posts = all.slice(start, start + PAGE_SIZE);
+    paths.push({
+      params: { page: String(i) },
+      props: {
+        posts,
+        current: i,
+        total,
+      },
+    });
+  }
+  return paths;
+}
+
+const { posts, current, total } = Astro.props;
+const prevUrl = current === 2 ? '/posts/' : `/posts/page/${current - 1}/`;
+const nextUrl = current < total ? `/posts/page/${current + 1}/` : null;
+---
+<ListingLayout
+  title={`All Posts — Page ${current}`}
+  pageTitle="All Posts"
+  posts={posts}
+  current={current}
+  total={total}
+  prevUrl={prevUrl}
+  nextUrl={nextUrl}
+/>

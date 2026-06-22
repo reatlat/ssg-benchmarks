@@ -1,0 +1,23 @@
+---
+export interface Props {
+  current: number;
+  total: number;
+  prevUrl?: string | null;
+  nextUrl?: string | null;
+}
+
+const { current, total, prevUrl, nextUrl } = Astro.props;
+---
+<nav class="mt-8 flex items-center justify-between">
+  {prevUrl ? (
+    <a href={prevUrl} class="px-4 py-2 border border-slate-300 rounded">← Previous</a>
+  ) : (
+    <span></span>
+  )}
+  <span class="text-sm text-slate-600">Page {current} of {total}</span>
+  {nextUrl ? (
+    <a href={nextUrl} class="px-4 py-2 border border-slate-300 rounded">Next →</a>
+  ) : (
+    <span></span>
+  )}
+</nav>

@@ -1,0 +1,18 @@
+---
+layout: default
+permalink: /tags/
+title: Tags
+---
+<div class="mx-auto max-w-3xl px-4 py-8">
+  <h1 class="text-3xl font-bold mb-8">Tags</h1>
+  <ul class="flex flex-wrap gap-2">
+    {% assign sorted_tags = site.tags | sort %}
+    {% for tag in sorted_tags %}
+      <li>
+        <a href="/tags/{{ tag[0] }}/" class="px-3 py-1.5 bg-slate-100 rounded-full hover:bg-slate-200 text-sm">
+          {{ tag[0] }} <span class="text-slate-500">({{ tag[1].size }})</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</div>

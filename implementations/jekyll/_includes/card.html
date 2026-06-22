@@ -1,0 +1,17 @@
+<article class="bg-white rounded-lg border border-slate-200 overflow-hidden hover:shadow-md transition">
+  <a href="/posts/{{ include.post.slug }}/">
+    <div class="aspect-[3/2] overflow-hidden bg-slate-100">
+      {% picture card {{ include.post.image }} --alt {{ include.post.title | escape }} %}
+    </div>
+  </a>
+  <div class="p-4">
+    <h2 class="font-semibold text-lg mb-2 line-clamp-2">
+      <a href="/posts/{{ include.post.slug }}/" class="hover:text-blue-600">{{ include.post.title }}</a>
+    </h2>
+    <p class="text-sm text-slate-600 line-clamp-3 mb-3">{{ include.post.excerpt | strip_html }}</p>
+    <div class="flex items-center justify-between text-xs text-slate-500">
+      <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%B %-d, %Y" }}</time>
+      <span>{{ include.post.category }}</span>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import ListingLayout from '../../../layouts/ListingLayout.astro';
+
+export async function getStaticPaths() {
+  const PAGE_SIZE = 20;
+  const all = (await getCollection('posts')).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime()
+  );
+  const byTag = new Map<string, typeof all>();
+  for (const post of all) {
+    for (const tag of post.data.tags) {
+      if (!byTag.has(tag)) byTag.set(tag, []);
+      byTag.get(tag)!.push(post);
+    }
+  }
+  const paths = [];
+  for (const [tag, posts] of byTag) {
+    const total = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+    paths.push({
+      params: { tag },
+      props: {
+        tag,
+        posts: posts.slice(0, PAGE_SIZE),
+        current: 1,
+        total,
+      },
+    });
+  }
+  return paths;
+}
+
+const { tag, posts, current, total } = Astro.props;
+const nextUrl = total > 1 ? `/tags/${tag}/page/2/` : null;
+---
+<ListingLayout
+  title={`Posts tagged #${tag}`}
+  pageTitle={`Posts tagged #${tag}`}
+  posts={posts}
+  current={current}
+  total={total}
+  prevUrl={null}
+  nextUrl={nextUrl}
+/>
