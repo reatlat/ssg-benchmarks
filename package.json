@@ -27,7 +27,7 @@
     "benchmark:all": "bash scripts/run-all.sh"
   },
   "dependencies": {
-    "sharp": "^0.34.5"
+    "sharp": "^0.35.0"
   },
   "devDependencies": {
     "pixelmatch": "^7.1.0",
